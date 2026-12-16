@@ -1,0 +1,212 @@
+211
+easylist.txt	script/xhr 유형 차단; 은행·정부·간편결제 사이트 규칙	://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
+easylist.txt	스크립트·API 경로 차단	||t1.daumcdn.net/adfit/static/ad.min.js
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	/count.do?$domain=~its.busan.go.kr
+easyprivacy.txt	스크립트·API 경로 차단	||naver.net/wcslog.js
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||log.mofa.go.kr^
+easyprivacy.txt	스크립트·API 경로 차단	||t1.daumcdn.net/*/static/kp.js
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtube-nocookie.com/api/stats/atr?ns=
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtube-nocookie.com/api/stats/qoe?
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtube.com/api/stats/ads?
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtube.com/api/stats/qoe?*page&ns=yt&fexp=v1%*&event=streamingstats&
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtubekids.com/api/stats/ads?
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||youtubekids.com/api/stats/qoe?
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||efplso.epost.go.kr^
+easyprivacy.txt	은행·정부·간편결제 사이트 규칙	||dl.wooribank.com.kh^
+easyprivacy.txt	은행·정부·간편결제 사이트 규칙	||dldev.wooribank.com.kh^
+easyprivacy.txt	은행·정부·간편결제 사이트 규칙	||hi.wooribank.com^
+easyprivacy.txt	은행·정부·간편결제 사이트 규칙	||won.wooribank.com^
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 스크립트·API 경로 차단	||cue.search.naver.com/api/*/log/
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static.news/*/js/generated/aside.statistics.js$domain=media.naver.com|news.naver.com
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/coreplayer/mclog/media-capable-log.js$domain=naver.com
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/glad/*/gfp-display-sentry-logger.js$domain=news.naver.com
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||weblog.eseoul.go.kr^
+easyprivacy.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||weblog2.eseoul.go.kr^
+fanboy-annoyance.txt	은행·정부·간편결제 사이트 규칙	18virginsex.com,5corners.ru,7-price.com,7mind.de,abb.com,abcproxy.com,agrituber.it,agroportal.ua,akeshofsslott.se,akstel.ru,alahome.hu,alexab2b.com,alfa-network.eu,altervista.org,altoadige-tirolo.com,alutech-group.com,anglianwater.co.uk,applefirmwares.com,apteka911.ua,artgranit.md,asko-home.ru,atomstroy.net,auto.co.il,autoreisen.com,avans.nl,avecodebondt.nl,babiesrus.co.za,bancontact.com,bancontactpayconiq.com,batterika.ru,bc-nark.ru,bcci.tv,beauty-wellart-oase.de,bestsellers.hu,bevachip.hu,bino.lv,bitpunk.de,blueflamingo.cz,boele.nl,boosteroid.com,bosporshop.ru,botabota.ca,brands4africa.co.za,brownmac.com,bug.hr,buildtoconnect.com,calista-opt.ru,callcredit.co.uk,canariatravel.cz,capujemedrogeriu.sk,castleton.edu,catbirdnyc.com,cct.hu,certh.gr,charuel.ru,chefsforchefs.co.uk,cibeg.com,citizen.com.ph,citizenwatch.com.tw,ckglobtour.cz,clubtshe.com,coasul.com.br,conferencemanager.dk,corvalliscustom.com,cosgroup.com.ua,coubassistant.com,crazydomains.co.uk,creatie.ai,credem.it,customessaymeister.com,danielsen.eu,daparto.de,darkflash.com,dbpublishing.pl,ddos-guard.net,dealburn.fr,debonthvanhulten.nl,dedeman.ro,delet.jhi.pl,dermashop.hu,derwaldhof.com,dgtpartners.cz,digiakademie.cz,dirk.nl,dolomitenstadt.at,dominospizza.ee,domkipogorzelica.com,dorahacks.io,drega.de,dschool.ru,dubotechniek.nl,dw.com,dynamicasrl.com,dyson.co.il,eachother.org.uk,eastwoodfinancial.co.uk,eatstoats.com,ecco-shoes.by,edu-sense.com,edukatico.org,eegmp3.com,egmus.vip,ehecatl.com.mx,ekogrunty.ru,elcidiomas.com,eldoled.com,enver.nl,environment.ee,environment.lt,environment.lv,eponuda.com,escala.be,estaldo.com,ethex.org.uk,etimad.sa,euroweldgroup.lt,evaapp.ai,everpharma.ru,fahrschule-schoeps.de,fairfair.at,farecompare.com,farlightgames.com,ffr.fr,filescan.io,finansowysupermarket.pl,findeks.com,firstshop.hu,fitfoodway.ro,flygbussarna.se,focuscamera.hu,folkart.com.tr,forever21.com,foxenergy.pl,fs.com,fuchswacker.de,fum.info.pl,g-ygol.ru,gdr.pl,gemteks.com,gen-i.si,gensbouw.nl,genuinewriting.com,genussregion.tirol,gestoriaverdugo.es,ggkm.ru,girlstyle.com,glashuette-original.com,globtour.sk,gmhost.hosting,gooddollar.org,goossentepas.nl,gophonebox.com,greve.nl,gruzim-vse.com,gtlk.ru,gyorgyteabolt.hu,haatika.co.il,hafnertraktoren.com,halvacard.ru,happywithyoga.com,hashrating.com,hemostop.ro,hempelyacht.com,here.com,hero-sms.com,hesselbyslott.se,hilltopads.com,hinet.net,hinkley.com,hino.ru,hitmotors.ru,hmi-basen.dk,hotelterminus.bg,houseofjamie.com,hreyfing.is,hud.ac.uk,humboldt-foundation.de,humdes.com,hwilson.net,hzpp.hr,ichastaliklari.org,ichwillmeinmotorradloswerden.de,idemitsu.com,ikwilvanmijnautoaf.nl,ikwilvanmijnscooteraf.nl,imp.ac.at,infopoint-europa.de,infrest.de,innovabr.com.br,inpgi.it,intellinews.com,intellishore.dk,intexty.com,investcapital.com.mt,iplt20.com,iqweb.io,island-green.ru,italiadomani.gov.it,itape.com,itresume.ru,jahodovevino.sk,japanmotors.pl,jazzwelt.sk,jeffery-west.co.uk,joautok.hu,jv.ru,k31.ru,kaktus.ua,kanal-o.ru,karatekyokushin.hu,katolikus.hu,kayseriseker.com.tr,kessel.nl,key-test.ru,kitchentime.dk,kitchentime.no,kitchentime.se,kiwipress.hu,koffievergelijk.nl,koketsfavoriter.se,kondorwessels-amsterdam.nl,kongreskrio.pl,kora.fr,koreanair.com,korzinka.uz,kroondekoning.nl,kurskdrama.ru,kwh-seniorenbetreuung.de,kws.nl,landmarkpark.co.uk,lastberget.com,lastepoch.com,lava-drops.com,lcbo.com,lechpils.pl,leonorgreyl.com,les.gov.mt,licitanet.com.br,lileya.com.ua,liptonicetea.com,llider.ru,ludwig.guru,m64.info,machinestock.com,machne.co.il,magdeburger.com.tr,magnaparte.com,magwai.ru,makujakauppa.fi,mandarinoriental.com,massanzug-online.at,massanzug-online.ch,massanzug-online.de,matratzen-concord.de,mazowieckie.com.pl,mci.gov.sg,mclaren.com,mcnallycontractors.com,mdregion.com,medianauka.pl,mediobancapremier.com,meetingselection.se,megamallbucuresti.ro,megatop.by,melford.co.uk,metallbau-mueller.de,midacbatteries.com,missingvideo.com,mjoomen.nl,mkkedr.ru,mmgastro.pl,mobitec.be,modecom.com,model-kartei.de,modhoster.com,mofa.gov.sa,mojavoda.sk,morgenwonen.nl,mp3poolonline.com,mpi.govt.nz,mpl.be,mpr-shop.ru,mts.by,muskathlon.com,muzeumantikvarium.hu,mydraw.com,myfin.by,mysky.com.ph,mysteriumvpn.com,narbutas.fr,narbutas.ru,nasbyslott.se,nationalcircus.org.uk,natwest.com,nazeret.co.il,nbb-netzgesellschaft.de,neon-service.pl,news247.gr,nikon-asia.com,nisnas.co.il,nobis.it,nodum.io,nooksguide.com,nornickel.com,novaindex.com,novyny.live,npl.co.uk,nuc-pc.nl,nudo.com.tr,objective-see.org,obligacjeskarbowe.pl,occrp.org,oceandegrace.com,octotree.io,oficialfarma.com.br,oggusto.com,okbssp.ru,okko.ua,oldakko.co.il,oldgoesyoung.com,olinecontact.ru,onzeveilingonline.nl,opc.de,opendata.mkrf.ru,oscillo.ru,oteftours.co.il,otouczelnie.pl,oxin-growers.nl,packforce.fi,paraf.com.tr,parafgenc.com.tr,parat.com,paulymeubles.be,payconiq.be,pc.domains,pch-dienstengroep.nl,pdfreaderpro.com,pepperl-fuchs.com,petrovax.ru,peugeotstore.lt,pilsnerurquell.com,planetasport.rs,polstor.pl,postoffice.co.uk,pracowniapozarzadowa.pl,pretty.presslogic.com,primeconstruction.pl,prodir.com,promenada.ro,promenadanovisad.rs,propiteer.com,prs-international.nl,purnatur.eu,quale-vita.com,quantum-inspire.com,quelpneu.com,railcom.nl,rb.is,rbs.co.uk,rcv123.org,redditinc.com,regione.puglia.it,repertuarim.com,revanchedelafemme.de,rientiestuinmachines.nl,ringoo.ua,rmh.ru,roalddahl.com,rosersbergsslott.se,rostec.ru,rottinghuis.nl,rowenta.com,rozochka.ru,russwood.co.uk,rutoken.ru,safaco.pl,safedns.com,samsunghealthcare.com,sber.ru,sbh-ausbau.de,schwarz-horn.de,scotchwhisky.com,sddhelp.ru,secapital.lu,sekom.com.tr,sense.org.uk,sgt-oelsnitz.de,sheldrickwildlifetrust.org,shiftdelete.net,shojin.co.uk,shop.derfunke.at,shuktlv.co.il,sibsoc.ru,silhouettedesignstore.com,silverlake.com,silverstonetek.com,sintez.online,siticard.ru,skiline.cc,skoroprint.com,skytteholm.se,sleek-mag.com,smitsneuchatel.nl,softhints.com,softline.ru,software.charliemonroe.net,soinc.com.tw,sovremennik.ru,sovrhistory.ru,spaceinspace.ru,spartanien.de,specialdeal.at,speedtest.rt.ru,speedtest.ru,spexi.com,sports-esta.com,squirt.org,ssessments.com,stamendekoning.nl,stammzellen-verstehen.de,starcar.de,start-seo.co.il,statusbrew.com,stbank.by,strive4.bg,student.is,suedtirol-tirol.com,sulu.io,super.fm,svitroslyn.ua,sw.dk,swing-cut.de,swinoujscie-apartamenty.com,swissfundplatform.ch,sylimarol.pl,syntevo.com,syntrabrussel.be,szerszamoutlet.hu,targipiw.lublin.pl,tatuzinho.com.br,tdlorien.ru,team-mediaportal.com,techleap.nl,techmart.bg,teenmegaworld.net,tenko.ua,thegap.at,theoddshop.nl,tidart.com,tk-alpha.ru,tminn.com,togetherall.com,top-electronics.com,top4mobile.ro,toyo-seikan.co.jp,toysrus.co.za,trailfinders.com,treasurytoday.com,tri-shop24.de,trickyoldteacher.com,trodat.sk,trosastadshotell.se,tt-72.ru,tubidy.news,tuneupmedia.com,tw-calc.net,twitchstrike.com,typhoon.coffee,tyrol4you.com,ufkesapeldoorn.nl,ufs-online.ru,ukastrum.ru,ulfsundaslott.se,unimax.com.tw,union.hu,universalna.com,unternehmensbericht.boehringer-ingelheim.de,urbanlifehk.com,urbans.co.il,usynovite.ru,utilities.nl,vanagtmaal.nl,vanderpoelterneuzen.nl,vandevenbv.nl,vasbe.com,vcz.hr,veluwezoomverkerk.nl,vialis.nl,vigszinhaz.hu,visitorscoverage.com,visserensmitbouw.nl,volkergroundengineering.co.uk,volkerhighways.co.uk,volkerlaser.co.uk,volkerrail.co.uk,volkerstevin.co.uk,volkerwessels.co.uk,vrsrail.nl,vrt.be,vsf.nl,vwinfra.nl,vwt-belgium.be,vwvastgoed.nl,wannawork.com,wantbaby.info,warmbat.nl,weareplaystation.fr,wellnesswarehouse.com,wessels-zeist.nl,wesselsrijssen.nl,westo.nl,wgmarienehe.de,wielkopolska.eu,wmt.top,wome.com.tr,woodupp.fr,wpnew.ru,wykop.pl,x-lam.it,xn--80ahmohdapg.xn--80asehdb,xo-securite.com,xplode.ru,yachtclubgames.com,yalladisco.co.il,yavitrina.ru,yeshinvoice.co.il,ytddownloader.com,zahnarzt-dr-hoff.de,zettains.ru,zielonykamien.pl,zoomarket.by,zorgid.eu,zrin-otkup.com,zuhalmuzik.com##.cookie
+youslist.txt	스크립트·API 경로 차단	||adimg3.search.naver.net/adpost/js/ad.js^
+youslist.txt	스크립트·API 경로 차단	||adimg3.search.naver.net/adpost/kin/js/naver.searchad.tooltip.js^
+youslist.txt	스크립트·API 경로 차단	||adimg3.search.naver.net/mobilejs/mobilead_min.js^
+youslist.txt	스크립트·API 경로 차단	||ads-partners.coupang.com/g.js^
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||clien.net/service/api/coupang/ad^
+youslist.txt	스크립트·API 경로 차단	||m1.daumcdn.net/adtc/js/mobilead.js^
+youslist.txt	스크립트·API 경로 차단	||s1.daumcdn.net/svc/original/U03/commonjs/ddn/common/js/ad.min.js^
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/adimg3.search/adpost/js/adpost_show_ads_v2.min.js^$domain=~m.clien.net|~m.danawa.com|~search.danawa.com
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/sportsdev/js/ArticleAd.js^$domain=m.sports.naver.com
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/t.static.blog/mylog/versioning//js/post/ssp/SspAdPostCallerForPC-*_https.js^$domain=blog.naver.com
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/glad/glad-bridge.min.js^$domain=naver.com
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/glad/prod/*/sf-ext.js^$domain=naver.com
+youslist.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/glad_admute/prod/glad-admute.js^$domain=naver.com
+youslist.txt	스크립트·API 경로 차단	||static.kin.naver.net/static/*/js/min/naver.kin.Banner.js^
+youslist.txt	스크립트·API 경로 차단	||t1.daumcdn.net/kas/static/ba.min.js^
+youslist.txt	은행·정부·간편결제 사이트 규칙	||toss.im/pages/ekdil/tragoudo^$domain=toss.im
+youslist.txt	로그인·메뉴·팝업 계열 숨김	castbox.shopping.naver.com##div#contents_menPlus
+youslist.txt	로그인·메뉴·팝업 계열 숨김	dict.naver.com##div#f240240-dichome
+youslist.txt	로그인·메뉴·팝업 계열 숨김	kin.naver.com##div.end_bnr_appinfo
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.blog.naver.com##div.section_powerlink
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.cafe.naver.com##div.area_sa
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.comic.naver.com##div.cut_flick_wrap>div.ly_dim
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.comic.naver.com##div.cut_flick_wrap>div.ly_wrap.viewer_da_ly
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.kin.naver.com##div#da_kin
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.naver.com##div.id_nmap
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.naver.com##div[data-da]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##section.sp_power
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##section[data-ui="FaSYsXLuQj"]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.sports.naver.com##div[class*=" BrandTrendStory_"]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	m.stock.naver.com##div[class^="BnrImage_article__"]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	mail.naver.com##div#content>div.smart_channel
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##a[href^="https://siape.veta.naver.com/"]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#promotion1
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#promotion2
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#promotion6
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#veta_branding
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#veta_time2
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div#veta_top
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##div.section_rbn
+youslist.txt	로그인·메뉴·팝업 계열 숨김	naver.com##iframe[src^="http://nv.veta.naver.com/fxshow"]
+youslist.txt	로그인·메뉴·팝업 계열 숨김	new.land.naver.com##div#land_panel_da
+youslist.txt	로그인·메뉴·팝업 계열 숨김	news.naver.com##div#doubleDA
+youslist.txt	로그인·메뉴·팝업 계열 숨김	news.naver.com##div#rightDoubleDA
+youslist.txt	로그인·메뉴·팝업 계열 숨김	news.naver.com##div.rightBottomDouble
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	||ad.kakaobank.com^
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	||appmon.shinhan.com^
+list-kr-adguard.txt	스크립트·API 경로 차단	||api.coupangstreaming.com/ads-vod-public/
+list-kr-adguard.txt	스크립트·API 경로 차단	||m.stock.naver.com/front-api/ad/reward
+list-kr-adguard.txt	스크립트·API 경로 차단	||coupang.com/next-api/products/banners?productId=
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/t.static.blog/mylog/versioning//js/post/ssp/SspAdContentCallerFor
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/t.static.blog/mylog/versioning/SspAdPost-
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/static/nng/glive/resource/p/static/js/vendor-*.js$script,domain=chzzk.naver.com,replace=/async function iuag\(([^)]*)\)\{/async function iuag(\$1){return!1;/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/static/nng/glive/resource/p/static/js/index-*.js$script,domain=chzzk.naver.com,replace=/([A-Za-z_\$][\w\$]*)=async\([^)]*\)=>\{let [^;]*\.defaults\.baseURL[^;]*;return\(await [A-Za-z_\$][\w\$]*\.xhr\([\s\S]*?\)\)\.content\}/\$1=async(...e)=>(await e[0].get(e[1])).data.content/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/static/nng/glive/resource/p/static/js/index-*.js$script,domain=chzzk.naver.com,replace=/\.AD_NOT_DISPLAYED\b/.AD_NOT_DISPLAYED_DISABLED/g
+list-kr-adguard.txt	스크립트·API 경로 차단	||api.chzzk.naver.com/service/v1/seoraksan^$xhr,domain=chzzk.naver.com
+list-kr-adguard.txt	스크립트·API 경로 차단	||api.chzzk.naver.com/service/v1/lives/*/ads/current^$xhr,domain=chzzk.naver.com
+list-kr-adguard.txt	스크립트·API 경로 차단	||api.chzzk.naver.com/ad-polling/v1/lives/*/ad^$xhr,domain=chzzk.naver.com
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/static/nng/sdk/refresh-detector-obfuscated.js$script,domain=chzzk.naver.com
+list-kr-adguard.txt	스크립트·API 경로 차단	||comm-api.game.naver.com/nng_main/*/cpa/adList
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 스크립트·API 경로 차단	||msearch.shopping.naver.com/api/search/reactiveSearchAd
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/MyPage/api/*/hotClick.tmall|
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/MyPage/api/*/myPageHistoryTopBannerInfo.tmall
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/api/app/elevenst/ad/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static*/comic/im*/txt_ads_v
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/adimg3.search/adpost/js/
+list-kr-adguard.txt	스크립트·API 경로 차단	||t1.daumcdn.net/kas/static/ba.min.js
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/kin/*/promotion/mobile/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/kin/*/promotion/main/
+list-kr-adguard.txt	스크립트·API 경로 차단	||shop-redapi.daum.net/red-apigate/shopad/
+list-kr-adguard.txt	스크립트·API 경로 차단	||t1.daumcdn.net/kas/static/ka-middle-ad-event-handler.js
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/adimg3.search/*/nx_powerlink.css
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/melona/libs/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||cdn.011st.com/browsing/banner/$domain=login.11st.co.kr
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||cdn.011st.com/browsing/space/banner/$domain=login.11st.co.kr
+list-kr-adguard.txt	스크립트·API 경로 차단	||tistory2.daumcdn.net/tistory/5193955/skin/images/cumpc.js
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	||image.ichannela.com/images/common/shinhan_
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||nts.go.kr/images/ad/lgnm/popup/popup_img_openinfo_high.jpg
+list-kr-adguard.txt	스크립트·API 경로 차단	||shop-redapi.daum.net/red-apigate/daumtop/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||clien.net/service/api/coupang/ad?
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함	||ds-cdn.inicis.com/ad/$image
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##ul > li[data-slog-content][data-slog-visible]:has(> div[class] > div[id^="view_type_"] a[href="https://m.help.pay.naver.com/faq/list.help?rootCategoryId=10503&faqId=10891"])
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##ul > li[data-slog-content][data-slog-visible]:has(svg path[d^="M13.596 10.988c0 1.133-1.265"])
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	chzzk.naver.com###layout-body > div[class^="_container_"] > div[class^="_section_"] > section[class^="_container_"] > div[class^="_list_"] > .flicking-viewport > .flicking-camera > div[class^="_item_"]:has(> a[href^="https://mkt.naver.com/"])
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="fdr-"].sc_new .sds-comps-vertical-layout:has(> div[data-power-content-url])
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="fdr-"].sc_new .sds-comps-vertical-layout:has(> div[data-power-content-url]) + span
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##ul > li[data-slog-content][data-slog-visible]:has(div[id^="view_type_guide_"] button svg[width] path:is([d^="M13.596 10.988c0"], [d^="M13.096 10.988c0"]))
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##.book_recommend_list .api_flicking_wrap > div[data-slog-content^="bok_ans:pmax-"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##body .sp_brand
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com###sub_pack > .brand_new_ui.searching_view
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##li[class^="productCard-mobile-module_"].undefined
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	chzzk.naver.com##div[class^="popup_cheat_key_container__"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	naver.com##a[href^="https://siape.veta.naver.com/"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	mail.naver.com##.mail_toolbar ~ .smart_channel
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	www.naver.com###root div[class^="Layout-module__content_"]:has(iframe[src^="https://shopsquare.naver.com/"])
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	www.daum.net##.inner_main > div[data-tiara-layer="shopping"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="power_link_together_"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	shopping.naver.com##div[class^="shoppingHomeResponsive_inner"] div[class^="shoppingHomeResponsive_module__"]:has(> .trend_pick)
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.sports.naver.com##.main_grid_item> div[class*="_promotion__"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##.sc._pwl_video_container
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##.brand_search
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[class*="_fashion"].more_prod
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.comic.naver.com###ct div[class^="ly_"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.naver.com##div[data-panel-code="SHOP_VOGUE"] ._MM_TREND_PICK
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	www.naver.com##div[id^="veta_"]
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	nts.go.kr##.blockUI.blockOverlay
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	nts.go.kr##.blockUI.blockMsg.blockPage
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	pcmap.place.naver.com###_pcmap_list_scroll_container > ul > li[data-laim-exp-id="undefined*e"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	chzzk.naver.com##.webplayer-internal-core-dimmed
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	bboom.naver.com##div[id^="m_sub_bboom_"]
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.sports.naver.com###sports_placard_top
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	land.naver.com###presale_news_list
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||tag.assembly.go.kr:*/nlog/log/event
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||kma.go.kr/kma/resources/js/UserScriptConf.js
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||nec.go.kr/js/*/analytics/wcslog.js
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; 스크립트·API 경로 차단	||cologger.shopping.naver.com/api/*/collect/
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/sstatic/fe/sfe/whale-dl-banner/$script,domain=search.naver.com
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	m.map.kakao.com###daumWrap > div.comm_layer.leverage_layer
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div.ban_whale_wrap
+list-kr-adguard.txt	로그인·메뉴·팝업 계열 숨김	naver.com##[aria-label="웨일 브라우저 설치 안내"]
+list-kr-adguard.txt	은행·정부·간편결제 사이트 규칙	[$path=/(&|\\.|\\?)clubid=10050146($|&)/]~m.cafe.naver.com,cafe.naver.com#?##editorMainContent *:has(~ div[title][style]:has(a[target="_blank"][href*=".police.go.kr/"]))
+list-kr-adguard.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/tveta/libs/ssp-video/prod/ssp.web.sdk_$script,redirect=noopjs,domain=m.sports.naver.com
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	||ad.kakaobank.com^
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	||appmon.shinhan.com^
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	naver.com##[aria-label="웨일 브라우저 설치 안내"]
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/sstatic/fe/sfe/whale-dl-banner/$script,domain=search.naver.com
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||search.danawa.com/api/proxy/search/api/ad/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||danawa.com/api/ad/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ds-cdn.inicis.com/ad/$image
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||fin.land.naver.com/front-api/*/realtor/advertisement
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함; 스크립트·API 경로 차단	||map.naver.com/p/api/ads/common-marker
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||api.coupangstreaming.com/ads-vod-public/
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||m.stock.naver.com/front-api/ad/reward
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||coupang.com/next-api/products/banners?productId=
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/t.static.blog/mylog/versioning//js/post/ssp/SspAdContentCallerFor
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/t.static.blog/mylog/versioning/SspAdPost-
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||comm-api.game.naver.com/nng_main/*/cpa/adList
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함; 스크립트·API 경로 차단	||msearch.shopping.naver.com/api/search/reactiveSearchAd
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/MyPage/api/*/hotClick.tmall|
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/MyPage/api/*/myPageHistoryTopBannerInfo.tmall
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||m.11st.co.kr/MW/api/app/elevenst/ad/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static*/comic/im*/txt_ads_v
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/adimg3.search/adpost/js/
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||t1.daumcdn.net/kas/static/ba.min.js
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/kin/*/promotion/mobile/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/static/kin/*/promotion/main/
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||shop-redapi.daum.net/red-apigate/shopad/
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||t1.daumcdn.net/kas/static/ka-middle-ad-event-handler.js
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/adimg3.search/*/nx_powerlink.css
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/melona/libs/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||cdn.011st.com/browsing/banner/$domain=login.11st.co.kr
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||cdn.011st.com/browsing/space/banner/$domain=login.11st.co.kr
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||tistory2.daumcdn.net/tistory/5193955/skin/images/cumpc.js
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	||image.ichannela.com/images/common/shinhan_
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함; 은행·정부·간편결제 사이트 규칙	||nts.go.kr/images/ad/lgnm/popup/popup_img_openinfo_high.jpg
+filterslists-ko-classic.txt	스크립트·API 경로 차단	||shop-redapi.daum.net/red-apigate/daumtop/
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||clien.net/service/api/coupang/ad?
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함	||ssl.pstatic.net/tveta/libs/
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	pre.land.naver.com##.mapContainer div[class$="_homeContentsWrap"] > div[class$="_shortClipWrap"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##.ban_whale_wrap
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.sports.naver.com###sports_lnb_sub > ul > li[data-menu-id="fconline"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.sports.naver.com###sports_placard_top
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	land.naver.com###presale_news_list
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##ul > li[data-slog-content][data-slog-visible]:has(> div[class] > div[id^="view_type_"] a[href="https://m.help.pay.naver.com/faq/list.help?rootCategoryId=10503&faqId=10891"])
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	chzzk.naver.com###layout-body > div[class^="_container_"] > div[class^="_section_"] > section[class^="_container_"] > div[class^="_list_"] > .flicking-viewport > .flicking-camera > div[class^="_item_"]:has(> a[href^="https://mkt.naver.com/"])
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[data-block-id*="_powercontents_"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="fdr-"].sc_new .sds-comps-vertical-layout:has(> div[data-power-content-url])
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="fdr-"].sc_new .sds-comps-vertical-layout:has(> div[data-power-content-url]) + span
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##ul > li[data-slog-content][data-slog-visible]:has(div[id^="view_type_guide_"] button svg[width] path:is([d^="M13.596 10.988c0"], [d^="M13.096 10.988c0"]))
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##.book_recommend_list .api_flicking_wrap > div[data-slog-content^="bok_ans:pmax-"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##body .sp_brand
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com###sub_pack > .brand_new_ui.searching_view
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	naver.com##a[href^="https://siape.veta.naver.com/"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	mail.naver.com##.mail_toolbar ~ .smart_channel
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	www.naver.com###root div[class^="Layout-module__content_"]:has(iframe[src^="https://shopsquare.naver.com/"])
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##div[id^="power_link_together_"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	shopping.naver.com##div[id$="-TREND_SHOP_V2"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.search.naver.com##.sc._pwl_video_container
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	search.naver.com##.brand_search
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	m.comic.naver.com###ct div[class^="ly_"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	www.naver.com##div[id^="veta_"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	pcmap.place.naver.com###_pcmap_list_scroll_container > ul > li[data-laim-exp-id="undefined*e"]
+filterslists-ko-classic.txt	로그인·메뉴·팝업 계열 숨김	www.daum.net##.inner_main > div[data-tiara-layer="shopping"]
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	nts.go.kr##.blockUI.blockOverlay
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	nts.go.kr##.blockUI.blockMsg.blockPage
+filterslists-ko-classic.txt	은행·정부·간편결제 사이트 규칙	[$path=/(&|\\.|\\?)clubid=10050146($|&)/]~m.cafe.naver.com,cafe.naver.com#?##editorMainContent *:has(~ div[title][style]:has(a[target="_blank"][href*=".police.go.kr/"]))
+filterslists-ko-classic.txt	로그인·결제·SDK·정부 주소 포함; script/xhr 유형 차단	||ssl.pstatic.net/tveta/libs/ssp-video/prod/ssp.web.sdk_$script,redirect=noopjs,domain=m.sports.naver.com

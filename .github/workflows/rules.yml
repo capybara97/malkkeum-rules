@@ -1,0 +1,120 @@
+# 매일 필터 목록을 받아 Safari 규칙으로 바꾸고 GitHub Pages 에 올립니다
+# 이 filters/ 폴더가 공개 저장소의 맨 위 폴더가 된다는 전제입니다
+# 검사에 하나라도 걸리면 올리지 않으므로 어제 결과가 그대로 남습니다
+# 올린 결과(규칙, NOTICE, 라이선스, 원본 묶음 source.zip)는 published 브랜치에 날마다 커밋하고
+# rules-<버전> 태그를 붙여 지우지 않고 보관합니다 (GPL 대응 소스 보관)
+name: Safari 규칙 만들기
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 매일 03:17 (한국 시간)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "규칙 수 급변 검사를 무시합니다 (직접 확인한 뒤에만)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "custom/**"
+      - "pipeline/**"
+      - "sources.json"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CONVERTER_TAG: v4.3.4
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pages 주소 확인
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: 변환기 캐시
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: converter/.build
+          key: converter-${{ env.CONVERTER_TAG }}-${{ runner.os }}
+
+      - name: 변환기 빌드 (AdGuard SafariConverterLib, GPL-3.0)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$CONVERTER_TAG" https://github.com/AdguardTeam/SafariConverterLib.git converter
+          cd converter && swift build -c release --product ConverterTool
+
+      - name: 어제 공개한 manifest 받기
+        run: |
+          curl -fsSL "${{ steps.pages.outputs.base_url }}/manifest.json" -o previous.json || echo "어제 결과 없음"
+
+      - name: 규칙 만들기와 검사
+        run: |
+          python3 -I pipeline/build.py \
+            --converter converter/.build/release/ConverterTool \
+            --out dist \
+            --previous previous.json \
+            --compile \
+            ${{ inputs.force && '--force' || '' }}
+
+      - name: 결과 요약
+        if: always()
+        run: cat dist/report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  archive:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+
+      - name: published 브랜치에 커밋하고 태그 붙이기 (덮어쓰기 없음)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin published >/dev/null; then
+            git switch published
+          else
+            git switch --orphan published
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          tar -xf "${{ runner.temp }}/pages/artifact.tar" -C .
+          V=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          git add -A
+          git diff --cached --quiet || git commit -q -m "rules $V"
+          git tag "rules-$V"
+          git push origin published "rules-$V"

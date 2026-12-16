@@ -1,0 +1,9 @@
+# 매일 새로 받는 원본 목록과 변환기, 결과물은 저장소에 넣지 않습니다
+upstream/*.txt
+upstream/*.hdr
+upstream/*.etag
+vendor/
+converter/
+dist/
+previous.json
+__pycache__/

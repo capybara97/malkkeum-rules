@@ -1,0 +1,142 @@
+{
+  "comment": "말끔 필터 파이프라인 설정. 목록을 빼거나 넣을 때는 이 파일만 고칩니다",
+  "safari_version": "26.0",
+  "max_rules": 100000,
+  "max_change_ratio": 0.15,
+  "sources": {
+    "easylist": {
+      "title": "EasyList",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "file": "easylist.txt",
+      "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+      "author": "The EasyList authors (https://easylist.to/)",
+      "min_rules": 40000,
+      "spdx": "GPL-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "homepage": "https://easylist.to/",
+      "expect_license": "easylist.to/pages/licence"
+    },
+    "youslist": {
+      "title": "YousList",
+      "url": "https://raw.githubusercontent.com/yous/YousList/master/youslist.txt",
+      "file": "youslist.txt",
+      "license": "CC BY 4.0",
+      "author": "yous (https://github.com/yous/YousList)",
+      "min_rules": 3000,
+      "spdx": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "homepage": "https://github.com/yous/YousList",
+      "expect_license": "YousList#license"
+    },
+    "list-kr": {
+      "title": "List-KR",
+      "url": "https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt",
+      "file": "list-kr-adguard.txt",
+      "license": "GPL-3.0",
+      "author": "List-KR (https://github.com/List-KR/List-KR)",
+      "min_rules": 1500,
+      "spdx": "GPL-3.0-only",
+      "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "homepage": "https://github.com/List-KR/List-KR",
+      "expect_license": "List-KR/List-KR/blob/master/LICENSE"
+    },
+    "filterslists-ko": {
+      "title": "filterslists-KO",
+      "url": "https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard-classic.txt",
+      "file": "filterslists-ko-classic.txt",
+      "license": "GPL-3.0",
+      "author": "FilteringDev (https://github.com/FilteringDev/filterslists-KO)",
+      "min_rules": 1500,
+      "spdx": "GPL-3.0-only",
+      "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "homepage": "https://github.com/FilteringDev/filterslists-KO",
+      "expect_license": "filterslists-KO/blob/master/LICENSE"
+    },
+    "easyprivacy": {
+      "title": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "file": "easyprivacy.txt",
+      "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+      "author": "The EasyList authors (https://easylist.to/)",
+      "min_rules": 30000,
+      "spdx": "GPL-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "homepage": "https://easylist.to/",
+      "expect_license": "easylist.to/pages/licence"
+    },
+    "fanboy-annoyance": {
+      "title": "Fanboy's Annoyance List",
+      "url": "https://easylist.to/easylist/fanboy-annoyance.txt",
+      "file": "fanboy-annoyance-easylist.txt",
+      "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+      "author": "The EasyList authors, Fanboy (https://easylist.to/)",
+      "min_rules": 25000,
+      "license_note": "secure.fanboy.co.nz 배포본은 CC BY 3.0으로 표시되어 있어 쓰지 않습니다. easylist.to 배포본은 EasyList 라이선스(https://easylist.to/pages/licence.html)를 가리킵니다 (2026-12-16 확인)",
+      "spdx": "GPL-3.0-or-later",
+      "license_url": "https://easylist.to/pages/licence.html",
+      "homepage": "https://easylist.to/",
+      "expect_license": "easylist.to/pages/licence"
+    }
+  },
+  "blockers": {
+    "ads": {
+      "sources": [
+        "easylist",
+        "youslist",
+        "list-kr",
+        "filterslists-ko"
+      ],
+      "custom": [
+        "custom/korea.txt"
+      ],
+      "spdx": "GPL-3.0-only",
+      "license_note": "GPL-3.0-only 목록(List-KR, filterslists-KO)이 들어 있어 결과 전체를 GPL-3.0-only로 공개합니다. YousList(CC BY 4.0)는 GPLv3와 함께 쓸 수 있고 출처를 표기합니다"
+    },
+    "privacy": {
+      "sources": [
+        "easyprivacy"
+      ],
+      "custom": [],
+      "spdx": "GPL-3.0-or-later"
+    },
+    "annoyance": {
+      "sources": [
+        "fanboy-annoyance"
+      ],
+      "custom": [],
+      "spdx": "GPL-3.0-or-later"
+    }
+  },
+  "protected_domains": [
+    "naver.com",
+    "naver.net",
+    "pstatic.net",
+    "daum.net",
+    "daumcdn.net",
+    "t1.daumcdn.net",
+    "kakao.com",
+    "kakaocdn.net",
+    "coupang.com",
+    "coupangcdn.com",
+    "11st.co.kr",
+    "gmarket.co.kr",
+    "go.kr",
+    "gov.kr",
+    "hometax.go.kr",
+    "inicis.com",
+    "tosspayments.com",
+    "kakaopay.com",
+    "naverpay.com",
+    "google.com",
+    "gstatic.com",
+    "apple.com",
+    "icloud.com",
+    "youtube.com"
+  ],
+  "converter": {
+    "name": "AdGuard SafariConverterLib",
+    "version": "v4.3.4",
+    "url": "https://github.com/AdguardTeam/SafariConverterLib",
+    "spdx": "GPL-3.0-or-later"
+  }
+}

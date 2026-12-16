@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "version": "202612160709",
+ "generated_at": "2026-12-16T07:09:49+00:00",
+ "safari_version": "26.0",
+ "blockers": {
+  "ads": {
+   "file": "ads.json",
+   "spdx": "GPL-3.0-only",
+   "sources": [
+    "easylist",
+    "youslist",
+    "list-kr",
+    "filterslists-ko"
+   ],
+   "custom": [
+    "custom/korea.txt"
+   ],
+   "rules": 70601,
+   "bytes": 8620423,
+   "sha256": "d9121d429fca00b430686a097c6eb837c71d02aa7425ee30d58800a9e19031bb",
+   "generic_hiding": 55,
+   "input_lines": 93425,
+   "duplicates_removed": 3064,
+   "exceptions_removed": 0,
+   "unsupported_dropped": 1428
+  },
+  "privacy": {
+   "file": "privacy.json",
+   "spdx": "GPL-3.0-or-later",
+   "sources": [
+    "easyprivacy"
+   ],
+   "custom": [],
+   "rules": 57006,
+   "bytes": 6217611,
+   "sha256": "abf8a4ad7188c9222b7451be04f256c26f8723fb8c6f0f86b76eb69310ced486",
+   "generic_hiding": 1,
+   "input_lines": 56953,
+   "duplicates_removed": 36,
+   "exceptions_removed": 0,
+   "unsupported_dropped": 84
+  },
+  "annoyance": {
+   "file": "annoyance.json",
+   "spdx": "GPL-3.0-or-later",
+   "sources": [
+    "fanboy-annoyance"
+   ],
+   "custom": [],
+   "rules": 17682,
+   "bytes": 3328845,
+   "sha256": "bf88bbc424e14fd0d0a03ff64614f89be0ce69214e2bd2a289ff43114f06a1b0",
+   "generic_hiding": 110,
+   "input_lines": 48985,
+   "duplicates_removed": 254,
+   "exceptions_removed": 0,
+   "unsupported_dropped": 406
+  }
+ },
+ "sources": [
+  {
+   "id": "easylist",
+   "title": "EasyList",
+   "url": "https://easylist.to/easylist/easylist.txt",
+   "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+   "author": "The EasyList authors (https://easylist.to/)",
+   "spdx": "GPL-3.0-or-later",
+   "license_url": "https://easylist.to/pages/licence.html",
+   "homepage": "https://easylist.to/",
+   "file": "easylist.txt",
+   "version": "202612160657",
+   "sha256": "8c563cfc226e119e8425a96b3cdaf16f9283962343521cbe5d4c1179fc4b70d5"
+  },
+  {
+   "id": "youslist",
+   "title": "YousList",
+   "url": "https://raw.githubusercontent.com/yous/YousList/master/youslist.txt",
+   "license": "CC BY 4.0",
+   "author": "yous (https://github.com/yous/YousList)",
+   "spdx": "CC-BY-4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "homepage": "https://github.com/yous/YousList",
+   "file": "youslist.txt",
+   "version": "20261201",
+   "sha256": "71f91c02e0e8fa3f670946446845961c0c7d648cba40b208e712854ebe618f55"
+  },
+  {
+   "id": "list-kr",
+   "title": "List-KR",
+   "url": "https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt",
+   "license": "GPL-3.0",
+   "author": "List-KR (https://github.com/List-KR/List-KR)",
+   "spdx": "GPL-3.0-only",
+   "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "homepage": "https://github.com/List-KR/List-KR",
+   "file": "list-kr-adguard.txt",
+   "version": "2026-12-15T13:59:41.201Z",
+   "sha256": "470e5965420b35c0c18968765833b81aaa7513d0c0d54bf0afc0d31ce8586464"
+  },
+  {
+   "id": "filterslists-ko",
+   "title": "filterslists-KO",
+   "url": "https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard-classic.txt",
+   "license": "GPL-3.0",
+   "author": "FilteringDev (https://github.com/FilteringDev/filterslists-KO)",
+   "spdx": "GPL-3.0-only",
+   "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "homepage": "https://github.com/FilteringDev/filterslists-KO",
+   "file": "filterslists-ko-classic.txt",
+   "version": "2026.20802.2",
+   "sha256": "520fd62fad5a6d6ff7a0824a4677e8d452479a10603425e7f63fcda62faa101d"
+  },
+  {
+   "id": "easyprivacy",
+   "title": "EasyPrivacy",
+   "url": "https://easylist.to/easylist/easyprivacy.txt",
+   "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+   "author": "The EasyList authors (https://easylist.to/)",
+   "spdx": "GPL-3.0-or-later",
+   "license_url": "https://easylist.to/pages/licence.html",
+   "homepage": "https://easylist.to/",
+   "file": "easyprivacy.txt",
+   "version": "202612160703",
+   "sha256": "0f8e2467493d0137c0eef4828ce08dc083d237a8fb9552d1d4bf7edb0521aa25"
+  },
+  {
+   "id": "fanboy-annoyance",
+   "title": "Fanboy's Annoyance List",
+   "url": "https://easylist.to/easylist/fanboy-annoyance.txt",
+   "license": "GPL-3.0-or-later (CC BY-SA 3.0 이상과 선택 가능)",
+   "author": "The EasyList authors, Fanboy (https://easylist.to/)",
+   "spdx": "GPL-3.0-or-later",
+   "license_url": "https://easylist.to/pages/licence.html",
+   "homepage": "https://easylist.to/",
+   "file": "fanboy-annoyance-easylist.txt",
+   "version": "202612160706",
+   "sha256": "f85393109b6a9c46243ff87dd18da69780bd57b6997da4243892f766354746c5"
+  }
+ ],
+ "converter": {
+  "name": "AdGuard SafariConverterLib",
+  "version": "v4.3.4",
+  "url": "https://github.com/AdguardTeam/SafariConverterLib",
+  "spdx": "GPL-3.0-or-later"
+ },
+ "source_archive": "source.zip",
+ "warnings": []
+}

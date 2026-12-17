@@ -3,13 +3,14 @@
 사용 예:
   python3 -I pipeline/build.py --converter <ConverterTool 경로> --out dist
   python3 -I pipeline/build.py --offline ...          (받지 않고 upstream/ 의 파일만 씀)
-  python3 -I pipeline/build.py --previous prev.json   (어제 manifest 와 규칙 수 비교)
+  python3 -I pipeline/build.py --previous prev.json   (지난 manifest 와 규칙 수 비교)
+  버전은 지난 공개 버전에서 올립니다 (--bump patch|minor, --previous-version 1.0.3|none)
   python3 -I pipeline/build.py --compile              (macOS WebKit 컴파일 검사까지)
 
-검사에 하나라도 걸리면 종료 코드 1로 끝나고, GitHub Actions 는 공개하지 않습니다(어제 결과 유지)
+검사에 하나라도 걸리면 종료 코드 1로 끝나고, GitHub Actions 는 공개하지 않습니다(지난 결과 유지)
 외부 패키지 없이 파이썬 표준 라이브러리만 씁니다
 """
-import argparse, collections, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile
+import argparse, collections, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -148,13 +149,94 @@ def compile_check(paths):
     return r.returncode == 0 and r.stdout.count('컴파일 성공') == len(paths), r.stdout.strip()
 
 
+# 3-1. 버전 (말끔 필터 X.Y.Z) -----------------------------------------------
+
+PUBLISHED_MANIFEST_URL = 'https://capybara97.github.io/malkkeum-rules/manifest.json'
+SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
+
+
+def next_version(previous, bump):
+    """지난 버전에서 다음 버전을 계산합니다
+    previous 가 None 이거나 'none' 이거나 X.Y.Z 형식이 아니면(옛 날짜 형식) 1.0.0 부터 시작합니다"""
+    if bump not in ('patch', 'minor'):
+        raise ValueError(f'bump 는 patch 또는 minor 여야 합니다: {bump}')
+    m = SEMVER.match(previous or '')
+    if not m:
+        return '1.0.0'
+    major, minor, patch = (int(x) for x in m.groups())
+    return f'{major}.{minor + 1}.0' if bump == 'minor' else f'{major}.{minor}.{patch + 1}'
+
+
+def same_content(prev, blockers):
+    """차단기별 파일 해시가 지난 공개본과 모두 같으면 True"""
+    pb = (prev or {}).get('blockers') or {}
+    return bool(pb) and set(pb) == set(blockers) and all(pb[n].get('sha256') == b['sha256'] for n, b in blockers.items())
+
+
+def fetch_published_manifest():
+    """공개된 manifest 를 받습니다. (manifest 또는 None, 받기 실패 여부) — 404 는 '아직 없음'"""
+    try:
+        with urllib.request.urlopen(PUBLISHED_MANIFEST_URL, timeout=30) as r:
+            return json.loads(r.read().decode('utf8')), False
+    except urllib.error.HTTPError as e:
+        return None, e.code != 404
+    except (urllib.error.URLError, OSError, ValueError):
+        return None, True
+
+
+def latest_tag_version():
+    """git 태그 rules-X.Y.Z 중 가장 높은 버전 (없으면 None)"""
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'tag', '-l', 'rules-*'], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    found = [tuple(int(x) for x in m.groups()) for t in out.split() if (m := SEMVER.match(t[len('rules-'):]))]
+    return '.'.join(map(str, max(found))) if found else None
+
+
+def tag_exists(version):
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'tag', '-l', f'rules-{version}'], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return bool(out.strip())
+
+
+def resolve_previous(args):
+    """(지난 manifest 또는 None, 지난 버전 문자열 또는 None). 추측하지 않고 못 정하면 멈춥니다"""
+    prev = None
+    fetch_failed = False
+    if args.previous and os.path.exists(args.previous):
+        try:
+            prev = json.load(open(args.previous, encoding='utf8'))
+        except (ValueError, OSError) as e:
+            sys.exit(f'지난 manifest 를 읽지 못했습니다({e})')
+    elif not args.offline:
+        prev, fetch_failed = fetch_published_manifest()
+
+    override = args.previous_version or os.environ.get('MALKKEUM_PREVIOUS_VERSION')
+    if override:
+        return prev, (None if override == 'none' else override)
+    if prev and prev.get('version'):
+        return prev, str(prev['version'])
+    tag = latest_tag_version()
+    if tag:
+        log(f'  공개된 manifest 를 못 찾아 git 태그 rules-{tag} 를 지난 버전으로 씁니다')
+        return prev, tag
+    sys.exit('지난 버전을 알 수 없습니다 (공개 manifest 를 받지 못했고 rules-X.Y.Z 태그도 없음). '
+             '처음 공개라면 --previous-version none 으로 다시 실행하세요'
+             + (' (받기 실패: 네트워크 확인)' if fetch_failed else ''))
+
+
 # 4. 본체 ------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--converter', required=True, help='SafariConverterLib 의 ConverterTool 경로')
     ap.add_argument('--out', default=os.path.join(ROOT, 'dist'))
-    ap.add_argument('--previous', help='어제 공개한 manifest.json 경로 (없으면 비교 생략)')
+    ap.add_argument('--previous', help='지난번 공개한 manifest.json 경로 (없으면 공개 주소에서 받음)')
+    ap.add_argument('--previous-version', help='지난 버전 직접 지정 (X.Y.Z, 처음이면 none). 환경변수 MALKKEUM_PREVIOUS_VERSION 도 가능')
+    ap.add_argument('--bump', choices=['patch', 'minor'], default=os.environ.get('BUMP') or 'patch', help='버전 올리는 방식 (기본 patch)')
     ap.add_argument('--offline', action='store_true')
     ap.add_argument('--compile', action='store_true')
     ap.add_argument('--force', action='store_true', help='규칙 수 급변 검사를 무시 (사람이 확인한 뒤에만)')
@@ -231,22 +313,20 @@ def main():
         if len(rules) == 0:
             errors.append(f'{name}: 규칙이 0개입니다')
 
-    log('4. 어제와 비교')
-    if args.previous and os.path.exists(args.previous):
-        try:
-            prev = json.load(open(args.previous, encoding='utf8'))
-            for name, info in blockers.items():
-                before = prev.get('blockers', {}).get(name, {}).get('rules')
-                if before:
-                    ratio = abs(info['rules'] - before) / before
-                    info['change_from_previous'] = round(ratio, 4)
-                    if ratio > cfg['max_change_ratio']:
-                        msg = f'{name}: 규칙 수가 {before} → {info["rules"]} ({ratio:.0%}) 로 크게 바뀌었습니다'
-                        (warnings if args.force else errors).append(msg)
-        except (ValueError, OSError) as e:
-            warnings.append(f'어제 manifest 를 읽지 못했습니다({e})')
+    log('4. 지난 공개본과 비교')
+    prev, prev_version = resolve_previous(args)
+    log(f'  지난 버전: {prev_version or "없음 (처음 공개)"}')
+    if prev:
+        for name, info in blockers.items():
+            before = (prev.get('blockers') or {}).get(name, {}).get('rules')
+            if before:
+                ratio = abs(info['rules'] - before) / before
+                info['change_from_previous'] = round(ratio, 4)
+                if ratio > cfg['max_change_ratio']:
+                    msg = f'{name}: 규칙 수가 {before} → {info["rules"]} ({ratio:.0%}) 로 크게 바뀌었습니다'
+                    (warnings if args.force else errors).append(msg)
     else:
-        log('  어제 결과 없음, 비교 생략')
+        log('  지난 manifest 없음, 규칙 수 비교 생략')
 
     if args.compile:
         log('5. WebKit 컴파일 검사')
@@ -257,7 +337,8 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     manifest = {
         'schema': 1,
-        'version': now.strftime('%Y%m%d%H%M'),
+        'name': '말끔 필터',
+        'version': next_version(prev_version, args.bump),
         'generated_at': now.isoformat(timespec='seconds'),
         'safari_version': cfg['safari_version'],
         'blockers': blockers,
@@ -266,22 +347,37 @@ def main():
         'source_archive': 'source.zip',
         'warnings': warnings,
     }
+    if not same_content(prev, blockers) and tag_exists(manifest['version']):
+        errors.append(f'git 태그 rules-{manifest["version"]} 가 이미 있어 덮어쓰지 않습니다. 지난 버전 기록을 확인하세요')
     report = render_report(manifest, errors)
     open(os.path.join(args.out, 'report.md'), 'w', encoding='utf8').write(report)
     if errors:
         log('\n'.join(['', '공개하지 않습니다:'] + [f'- {e}' for e in errors]))
         sys.exit(1)
+    if same_content(prev, blockers):
+        log(f'\n변경 없음: 규칙이 지난 공개본({prev_version})과 같아 버전을 올리지 않고 공개하지 않습니다')
+        set_output(changed='false', version=prev_version or '')
+        return
     open(os.path.join(args.out, 'manifest.json'), 'w', encoding='utf8').write(json.dumps(manifest, ensure_ascii=False, indent=1))
     open(os.path.join(args.out, 'NOTICE.md'), 'w', encoding='utf8').write(render_notice(manifest))
     write_licenses(args.out)
     write_source_archive(args.out, cfg, manifest)
-    log(f'\n완료: {manifest["version"]}  경고 {len(warnings)}개')
+    set_output(changed='true', version=manifest['version'])
+    log(f'\n완료: 말끔 필터 {manifest["version"]}  경고 {len(warnings)}개')
+
+
+def set_output(**kv):
+    """GitHub Actions 단계 출력 (Actions 밖에서는 아무것도 안 함)"""
+    path = os.environ.get('GITHUB_OUTPUT')
+    if path:
+        with open(path, 'a', encoding='utf8') as f:
+            f.writelines(f'{k}={v}\n' for k, v in kv.items())
 
 
 def render_report(m, errors):
     rows = '\n'.join(f'| {n} | {b["rules"]:,} | {b["generic_hiding"]:,} | {b["bytes"]/1e6:.1f}MB | {b.get("change_from_previous", "-")} |'
                      for n, b in m['blockers'].items())
-    out = [f'# 말끔 규칙 {m["version"]}', '', '| 차단기 | 규칙 | 모든 페이지 숨김 | 크기 | 어제 대비 변화 |', '|---|---|---|---|---|', rows, '']
+    out = [f'# 말끔 필터 {m["version"]}', '', '| 차단기 | 규칙 | 모든 페이지 숨김 | 크기 | 지난 공개본 대비 변화 |', '|---|---|---|---|---|', rows, '']
     if errors:
         out += ['## 공개 중단', *[f'- {e}' for e in errors], '']
     if m['warnings']:
@@ -293,8 +389,8 @@ def render_notice(m):
     """결과 폴더에 함께 두는 출처·라이선스 안내 (사람이 읽는 글)"""
     src = {s['id']: s for s in m['sources']}
     conv = m['converter']
-    out = ['# 말끔 Safari 규칙: 출처와 라이선스', '',
-           f'버전 {m["version"]} ({m["generated_at"]} 생성)', '',
+    out = ['# 말끔 필터: 출처와 라이선스', '',
+           f'말끔 필터 {m["version"]} ({m["generated_at"]} 생성)', '',
            '이 폴더의 JSON 파일은 아래 공개 필터 목록을 모아 Safari 콘텐츠 차단 형식으로 자동 변환한 결과입니다.',
            f'변환에는 {conv["name"]} {conv["version"]}({conv["spdx"]}, {conv["url"]})를 썼습니다.',
            '변환 과정에서 Safari가 지원하지 않는 규칙은 빠지고, 겹치는 규칙은 하나만 남깁니다.',
@@ -311,7 +407,7 @@ def render_notice(m):
         out.append('')
     out += ['## 대응 소스', '',
             f'같은 폴더의 `{m["source_archive"]}` 에 이 결과를 만들 때 쓴 원본 목록, 추가 목록, 설정과 변환 스크립트가 그대로 들어 있습니다.',
-            '이전 날짜의 결과와 원본은 저장소의 published 브랜치와 rules-<버전> 태그에 남아 있습니다.', '',
+            '이전 버전의 결과와 원본은 저장소의 published 브랜치와 rules-<버전> 태그에 남아 있습니다.', '',
             '## 보증 없음', '',
             '이 결과는 GPL-3.0 제15·16조에 따라 어떠한 보증도 없이 제공됩니다.',
             '라이선스 전문은 `LICENSES/` 폴더에 있습니다.', '']
@@ -333,7 +429,8 @@ def write_source_archive(out_dir, cfg, m):
     files += [c for b in cfg['blockers'].values() for c in b['custom']]
     files += ['custom/exceptions.txt', 'sources.json', 'LICENSE', 'README.md', 'pipeline/build.py',
               'tools/common.py', 'tools/classify.py', 'tools/compile_check.swift']
-    stamp = (int(m['version'][:4]), int(m['version'][4:6]), int(m['version'][6:8]), int(m['version'][8:10]), int(m['version'][10:12]), 0)
+    t = datetime.datetime.fromisoformat(m['generated_at'])
+    stamp = (t.year, t.month, t.day, t.hour, t.minute, t.second - t.second % 2)
     with zipfile.ZipFile(os.path.join(out_dir, 'source.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(set(files)):
             info = zipfile.ZipInfo(f'malkkeum-rules-{m["version"]}/{f}', stamp)

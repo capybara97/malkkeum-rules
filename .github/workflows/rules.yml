@@ -1,25 +1,24 @@
-# 매일 필터 목록을 받아 Safari 규칙으로 바꾸고 GitHub Pages 에 올립니다
+# 매주 월요일 필터 목록을 받아 Safari 규칙으로 바꾸고 GitHub Pages 에 올립니다 (말끔 필터 X.Y.Z)
 # 이 filters/ 폴더가 공개 저장소의 맨 위 폴더가 된다는 전제입니다
-# 검사에 하나라도 걸리면 올리지 않으므로 어제 결과가 그대로 남습니다
-# 올린 결과(규칙, NOTICE, 라이선스, 원본 묶음 source.zip)는 published 브랜치에 날마다 커밋하고
-# rules-<버전> 태그를 붙여 지우지 않고 보관합니다 (GPL 대응 소스 보관)
+# 검사에 하나라도 걸리거나 지난 공개본과 규칙이 같으면 올리지 않고 버전도 올리지 않습니다
+# 올린 결과(규칙, NOTICE, 라이선스, 원본 묶음 source.zip)는 published 브랜치에 커밋하고
+# rules-<버전> 태그를 붙여 지우지 않고 보관합니다 (GPL 대응 소스 보관, 같은 태그 덮어쓰기 금지)
 name: Safari 규칙 만들기
 
 on:
   schedule:
-    - cron: "17 18 * * *" # 매일 03:17 (한국 시간)
+    - cron: "17 18 * * 0" # 매주 월요일 03:17 (한국 시간) = 일요일 18:17 UTC
   workflow_dispatch:
     inputs:
+      bump:
+        description: "버전 올리는 방식 (patch: 1.0.0→1.0.1, minor: 1.0.5→1.1.0)"
+        type: choice
+        options: [patch, minor]
+        default: patch
       force:
         description: "규칙 수 급변 검사를 무시합니다 (직접 확인한 뒤에만)"
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - "custom/**"
-      - "pipeline/**"
-      - "sources.json"
 
 permissions:
   contents: read
@@ -27,7 +26,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: rules
   cancel-in-progress: false
 
 env:
@@ -36,11 +35,15 @@ env:
 jobs:
   build:
     runs-on: macos-15
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+      version: ${{ steps.build.outputs.version }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-tags: true # 공개 manifest 를 못 받을 때 rules-X.Y.Z 태그로 지난 버전을 찾음
 
-      - name: Pages 주소 확인
-        id: pages
+      - name: Pages 사용 설정 확인
         uses: actions/configure-pages@v5
 
       - name: 변환기 캐시
@@ -56,29 +59,35 @@ jobs:
           git clone --depth 1 --branch "$CONVERTER_TAG" https://github.com/AdguardTeam/SafariConverterLib.git converter
           cd converter && swift build -c release --product ConverterTool
 
-      - name: 어제 공개한 manifest 받기
-        run: |
-          curl -fsSL "${{ steps.pages.outputs.base_url }}/manifest.json" -o previous.json || echo "어제 결과 없음"
-
       - name: 규칙 만들기와 검사
+        id: build
+        env:
+          BUMP: ${{ inputs.bump || 'patch' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
           python3 -I pipeline/build.py \
             --converter converter/.build/release/ConverterTool \
             --out dist \
-            --previous previous.json \
+            --bump "$BUMP" \
             --compile \
-            ${{ inputs.force && '--force' || '' }}
+            $FORCE
 
       - name: 결과 요약
         if: always()
         run: cat dist/report.md >> "$GITHUB_STEP_SUMMARY" || true
 
-      - uses: actions/upload-pages-artifact@v4
+      - name: 변경 없음 안내
+        if: steps.build.outputs.changed == 'false'
+        run: echo "변경 없음 - 지난 공개본과 규칙이 같아 버전을 올리지 않고 공개하지 않습니다" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - if: steps.build.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -88,7 +97,8 @@ jobs:
         uses: actions/deploy-pages@v4
 
   archive:
-    needs: deploy
+    needs: [build, deploy]
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -106,6 +116,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          V="${{ needs.build.outputs.version }}"
+          case "$V" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "버전 형식이 올바르지 않습니다: $V"; exit 1 ;;
+          esac
+          if git ls-remote --exit-code --tags origin "refs/tags/rules-$V" >/dev/null || git rev-parse -q --verify "refs/tags/rules-$V" >/dev/null; then
+            echo "태그 rules-$V 가 이미 있습니다. 덮어쓰지 않고 중단합니다"
+            exit 1
+          fi
           if git ls-remote --exit-code --heads origin published >/dev/null; then
             git switch published
           else
@@ -113,8 +132,8 @@ jobs:
           fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           tar -xf "${{ runner.temp }}/pages/artifact.tar" -C .
-          V=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          [ "$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")" = "$V" ] || { echo "manifest 버전이 $V 와 다릅니다"; exit 1; }
           git add -A
-          git diff --cached --quiet || git commit -q -m "rules $V"
+          git diff --cached --quiet || git commit -q -m "말끔 필터 $V"
           git tag "rules-$V"
           git push origin published "rules-$V"

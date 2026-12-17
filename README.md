@@ -1,21 +1,42 @@
-# 말끔 Safari 규칙
+# 말끔 필터
 
 말끔 앱(iOS Safari 콘텐츠 차단기)이 내려받는 규칙을 만드는 저장소입니다
 
 ## 하는 일
 
-1. 매일 03:17(한국 시간)에 GitHub Actions가 아래 목록을 공식 주소에서 받습니다
+1. 매주 월요일 03:17(한국 시간)에 GitHub Actions가 아래 목록을 공식 주소에서 받습니다
    목록 머리말의 라이선스 줄이 확인해 둔 것과 다르면 멈춥니다
 2. Safari에서 쓸 수 없는 규칙을 거르고, 차단기 세 개(광고·추적·방해 요소)로 나눠 합칩니다
 3. AdGuard SafariConverterLib로 Safari 규칙(JSON)으로 바꿉니다
-4. 규칙 수 상한(10만 개), 어제 대비 변화(15%), 큰 사이트 전체 차단, WebKit 컴파일을 검사합니다
-5. 모두 통과하면 GitHub Pages에 아래 파일을 올립니다
-   하나라도 걸리면 올리지 않고 어제 결과를 그대로 둡니다
+4. 규칙 수 상한(10만 개), 지난 공개본 대비 변화(15%), 큰 사이트 전체 차단, WebKit 컴파일을 검사합니다
+5. 모두 통과하고 지난 공개본과 규칙이 달라졌을 때만 GitHub Pages에 아래 파일을 올립니다
+   하나라도 걸리면 올리지 않고 지난 결과를 그대로 둡니다
+   규칙이 지난 공개본과 같으면 "변경 없음"으로 끝내고 버전도 올리지 않습니다
    - `ads.json`, `privacy.json`, `annoyance.json`: Safari 규칙
-   - `manifest.json`: 버전, 규칙 수, 해시, 원본 목록 버전
+   - `manifest.json`: 이름(말끔 필터), 버전, 규칙 수, 해시, 원본 목록 버전
    - `NOTICE.md`, `LICENSES/`: 출처와 라이선스
    - `source.zip`: 그날 쓴 원본 목록, 추가 목록, 설정, 스크립트 전부 (대응 소스)
-6. 올린 파일은 `published` 브랜치에 커밋하고 `rules-<버전>` 태그를 붙여 날마다 보관합니다
+6. 올린 파일은 `published` 브랜치에 커밋하고 `rules-<버전>` 태그(예: `rules-1.0.1`)를 붙여 보관합니다
+   이미 있는 태그는 덮어쓰지 않고 작업을 실패로 끝냅니다
+
+## 버전
+
+말끔 필터는 `1.0.0`부터 시작하는 `X.Y.Z` 버전을 씁니다
+앱은 버전 문자열이 달라지면 새로 내려받으므로, 규칙이 실제로 바뀐 때만 올립니다
+
+- patch(기본): `1.0.0` → `1.0.1`, `1.0.9` → `1.0.10`
+- minor: `1.0.5` → `1.1.0` (목록 구성이 크게 바뀌었을 때 직접 고름)
+- 지난 버전은 공개된 `manifest.json`에서 읽습니다. 못 받으면 가장 높은 `rules-X.Y.Z` 태그를 쓰고, 둘 다 없으면 추측하지 않고 실패합니다
+- 지난 버전이 옛 날짜 형식(예: `202612151619`)이면 `1.0.0`부터 시작합니다
+
+## 직접 실행
+
+```bash
+gh workflow run rules.yml -f bump=patch   # 또는 -f bump=minor
+```
+
+첫 `1.0.0` 공개도 같은 명령입니다. 지난 버전이 옛 날짜 형식이라 자동으로 `1.0.0`이 됩니다
+검사 중 규칙 수 급변으로 멈췄고 직접 확인했다면 `-f force=true`를 더합니다
 
 ## 목록
 
@@ -34,8 +55,10 @@
 ```bash
 git clone --depth 1 --branch v4.3.4 https://github.com/AdguardTeam/SafariConverterLib.git converter
 (cd converter && swift build -c release --product ConverterTool)
-python3 -I pipeline/build.py --converter converter/.build/release/ConverterTool --out dist --compile
+python3 -I pipeline/build.py --converter converter/.build/release/ConverterTool --out dist --compile --previous-version none
 ```
+
+`--previous-version`에는 지난 버전(`1.0.3`) 또는 처음이면 `none`을 적습니다 (환경변수 `MALKKEUM_PREVIOUS_VERSION`도 됩니다). 생략하면 공개된 manifest에서 읽습니다
 
 ## 파일
 

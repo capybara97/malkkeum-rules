@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "202612160709",
- "generated_at": "2026-12-16T07:09:49+00:00",
+ "version": "202612170009",
+ "generated_at": "2026-12-17T00:09:14+00:00",
  "safari_version": "26.0",
  "blockers": {
   "ads": {
@@ -16,14 +16,15 @@
    "custom": [
     "custom/korea.txt"
    ],
-   "rules": 70601,
-   "bytes": 8620423,
-   "sha256": "d9121d429fca00b430686a097c6eb837c71d02aa7425ee30d58800a9e19031bb",
+   "rules": 70867,
+   "bytes": 8648333,
+   "sha256": "8b837aee8dc5e267418ce2b39e2fad5ca2c3cdf85d65f9f1ba25a80e50c5c44b",
    "generic_hiding": 55,
-   "input_lines": 93425,
-   "duplicates_removed": 3064,
+   "input_lines": 93698,
+   "duplicates_removed": 3053,
    "exceptions_removed": 0,
-   "unsupported_dropped": 1428
+   "unsupported_dropped": 1427,
+   "change_from_previous": 0.0038
   },
   "privacy": {
    "file": "privacy.json",
@@ -32,14 +33,15 @@
     "easyprivacy"
    ],
    "custom": [],
-   "rules": 57006,
-   "bytes": 6217611,
-   "sha256": "abf8a4ad7188c9222b7451be04f256c26f8723fb8c6f0f86b76eb69310ced486",
+   "rules": 57017,
+   "bytes": 6218832,
+   "sha256": "e3f17e58d0fd1856c21261f6a8ee6b91c542af9c5bb34419eea6a341fd7182fd",
    "generic_hiding": 1,
-   "input_lines": 56953,
+   "input_lines": 56964,
    "duplicates_removed": 36,
    "exceptions_removed": 0,
-   "unsupported_dropped": 84
+   "unsupported_dropped": 84,
+   "change_from_previous": 0.0002
   },
   "annoyance": {
    "file": "annoyance.json",
@@ -48,14 +50,15 @@
     "fanboy-annoyance"
    ],
    "custom": [],
-   "rules": 17682,
-   "bytes": 3328845,
-   "sha256": "bf88bbc424e14fd0d0a03ff64614f89be0ce69214e2bd2a289ff43114f06a1b0",
+   "rules": 17694,
+   "bytes": 3330782,
+   "sha256": "d49f4acb6e0dde0f868d5142ab2e902c037bc9e5f3af4860e63816b1c2fc02a7",
    "generic_hiding": 110,
-   "input_lines": 48985,
+   "input_lines": 48997,
    "duplicates_removed": 254,
    "exceptions_removed": 0,
-   "unsupported_dropped": 406
+   "unsupported_dropped": 406,
+   "change_from_previous": 0.0007
   }
  },
  "sources": [
@@ -69,8 +72,8 @@
    "license_url": "https://easylist.to/pages/licence.html",
    "homepage": "https://easylist.to/",
    "file": "easylist.txt",
-   "version": "202612160657",
-   "sha256": "8c563cfc226e119e8425a96b3cdaf16f9283962343521cbe5d4c1179fc4b70d5"
+   "version": "202612170003",
+   "sha256": "b2465563aa80c72e4859b7ab2c4fb5492d274a95d54b2e0e85e962772eee2e2b"
   },
   {
    "id": "youslist",
@@ -95,8 +98,8 @@
    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
    "homepage": "https://github.com/List-KR/List-KR",
    "file": "list-kr-adguard.txt",
-   "version": "2026-12-15T13:59:41.201Z",
-   "sha256": "470e5965420b35c0c18968765833b81aaa7513d0c0d54bf0afc0d31ce8586464"
+   "version": "2026-12-16T08:37:57.630Z",
+   "sha256": "19c8d76efec7d35fc6748f1b2b2645fc9ddc0eb1fafd3f183cb23172f4f23ff8"
   },
   {
    "id": "filterslists-ko",
@@ -108,8 +111,8 @@
    "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
    "homepage": "https://github.com/FilteringDev/filterslists-KO",
    "file": "filterslists-ko-classic.txt",
-   "version": "2026.20802.2",
-   "sha256": "520fd62fad5a6d6ff7a0824a4677e8d452479a10603425e7f63fcda62faa101d"
+   "version": "2026.20803.2",
+   "sha256": "4d5df6ab1e6ac75242f0077adf6c768b2293ee666127712fd36a259e1297e0d7"
   },
   {
    "id": "easyprivacy",
@@ -121,8 +124,8 @@
    "license_url": "https://easylist.to/pages/licence.html",
    "homepage": "https://easylist.to/",
    "file": "easyprivacy.txt",
-   "version": "202612160703",
-   "sha256": "0f8e2467493d0137c0eef4828ce08dc083d237a8fb9552d1d4bf7edb0521aa25"
+   "version": "202612170003",
+   "sha256": "1c56bd2ec1b0fb42bc241d239210eef0645a1a12752d00fbb6827c824277ede9"
   },
   {
    "id": "fanboy-annoyance",
@@ -134,8 +137,8 @@
    "license_url": "https://easylist.to/pages/licence.html",
    "homepage": "https://easylist.to/",
    "file": "fanboy-annoyance-easylist.txt",
-   "version": "202612160706",
-   "sha256": "f85393109b6a9c46243ff87dd18da69780bd57b6997da4243892f766354746c5"
+   "version": "202612170003",
+   "sha256": "8790959c6ff0e155b0a32d0ae756739c192f0625ca7be0fe572c321678b0bb61"
   }
  ],
  "converter": {
